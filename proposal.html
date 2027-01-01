@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>ভালোবাসার প্রস্তাব</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600&family=Galada&display=swap">
+<style>
+:root{--bg1:#2a0a1f;--bg2:#6d1b47;--accent:#ff6b9d;--glow:rgba(255,107,157,.55);--text:#fff3f7;--panel:rgba(255,255,255,.08);--overlay:.55}
+body[data-theme=midnight]{--bg1:#070b24;--bg2:#2b2468;--accent:#a99bff;--glow:rgba(169,155,255,.55);--text:#f1efff}
+body[data-theme=sunset]{--bg1:#2b0f14;--bg2:#8a3b22;--accent:#ffb15c;--glow:rgba(255,177,92,.55);--text:#fff5e9}
+body[data-theme=garden]{--bg1:#06211c;--bg2:#17594a;--accent:#f7b6c8;--glow:rgba(247,182,200,.5);--text:#effff8}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Hind Siliguri',sans-serif;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;line-height:1.6;overflow-x:hidden}
+h1,h2,.script{font-family:'Galada','Hind Siliguri',cursive;font-weight:400;line-height:1.35}
+h1{font-size:clamp(2rem,7vw,3.6rem)} h2{font-size:1.7rem;margin-bottom:.6rem}
+button,.btn{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--accent);border-radius:999px;padding:.55rem 1.2rem;cursor:pointer}
+button:hover{box-shadow:0 0 18px var(--glow)}
+button.primary{background:var(--accent);color:#1b0711;font-weight:600}
+button:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,textarea,select{width:100%;font:inherit;color:var(--text);background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:.6rem}
+select option{color:#000}
+input[type=range]{padding:0;accent-color:var(--accent)} input[type=checkbox]{width:auto}
+label{display:block;margin:.7rem 0 .25rem}
+.wrap{max-width:860px;margin:auto;padding:24px 16px 90px}
+.panel{background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px;margin-top:18px;backdrop-filter:blur(8px)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.drop{display:grid;place-items:center;text-align:center;min-height:130px;border:2px dashed var(--accent);border-radius:16px;padding:16px;cursor:pointer}
+.drop.over{background:var(--glow)}
+.ph{overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb{width:100%;aspect-ratio:4/5;border-radius:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.card{border-radius:18px;padding:8px;background:var(--panel);border:1px solid var(--accent);box-shadow:0 0 16px var(--glow);transition:transform .35s,box-shadow .35s;animation:rise .7s both}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 30px var(--glow)}
+.card p{text-align:center;padding:6px 2px 2px;overflow-wrap:anywhere}
+.screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 16px;position:relative;z-index:1}
+#intro{cursor:pointer}
+#introPhoto{width:min(78vw,340px);aspect-ratio:3/4;border-radius:200px 200px 24px 24px;box-shadow:0 0 60px var(--glow);animation:reveal 3s cubic-bezier(.2,.7,.2,1) both;margin-bottom:22px}
+.late{animation:rise 1s 2s both}
+#bg{position:fixed;inset:0;z-index:0}
+#bg .ph{width:100%;height:100%;animation:bgIn 2.5s both}
+#bg::after{content:"";position:absolute;inset:0;background:rgba(8,2,8,var(--overlay))}
+.circle{width:min(62vw,260px);aspect-ratio:1;border-radius:50%;border:4px solid var(--accent);box-shadow:0 0 45px var(--glow);animation:reveal 2.4s both}
+.polaroid{width:min(82vw,330px);padding:12px 12px 4px;background:#fffaf5;color:#3a1426;border-radius:8px;box-shadow:0 20px 50px #0007,0 0 40px var(--glow);transform:rotate(-2deg);animation:reveal 2.4s both}
+.polaroid .ph{aspect-ratio:4/5}
+.duo{width:84px;height:84px;border-radius:50%;border:2px solid var(--accent);margin:0 -8px}
+.msg{white-space:pre-wrap;max-width:620px;margin:14px auto;font-size:1.12rem;overflow-wrap:anywhere;text-shadow:0 2px 8px #000a}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(5,0,6,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:auto}
+#cropFrame{width:min(86vw,320px,50vh);aspect-ratio:4/5;touch-action:none;cursor:grab;border:2px solid var(--accent);flex:none}
+#cropFrame.round{aspect-ratio:1;border-radius:50%}
+#cropFrame img{pointer-events:none}
+#slideImg{width:min(92vw,560px);height:68vh;border-radius:18px;box-shadow:0 0 40px var(--glow)}
+#slideImg.fade{animation:fade .9s both}
+.heart{position:fixed;bottom:-30px;color:var(--accent);pointer-events:none;z-index:15;animation:float linear forwards}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#fff;color:#250b18;border-radius:12px;padding:10px 18px;z-index:30;width:max-content;max-width:92vw}
+#party{position:fixed;inset:0;z-index:10;overflow:auto;background:radial-gradient(circle at 50% 40%,var(--bg2),var(--bg1))}
+#party .screen{justify-content:safe center;gap:10px}
+#party h1{animation:rise 1s both;overflow-wrap:anywhere}
+#bouquet{width:min(78vw,40vh,340px);flex:none;filter:drop-shadow(0 0 24px var(--glow))}
+.bloom{transform-box:fill-box;transform-origin:center;animation:bloom 1s cubic-bezier(.2,1.5,.4,1) both}
+#love{font-size:clamp(2.4rem,11vw,4.5rem);color:var(--accent)}
+#love span{display:inline-block;white-space:pre;animation:pop .6s both,beat 1.6s 3.5s infinite}
+@keyframes bloom{from{opacity:0;transform:scale(0) rotate(-140deg)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.2)}to{opacity:1;transform:none}}
+@keyframes beat{15%{transform:scale(1.18)}30%{transform:none}}
+@keyframes reveal{0%{opacity:0;filter:blur(24px) brightness(2);clip-path:circle(0% at 50% 45%)}60%{opacity:1}100%{opacity:1;filter:none;clip-path:circle(150% at 50% 45%)}}
+@keyframes bgIn{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+@keyframes float{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body data-theme="rose">
+
+<main id="editor" class="wrap" hidden>
+  <h1>আপনার ভালোবাসার গল্প সাজান 💖</h1>
+  <p>ছবি ও লেখা দিন। খসড়া শুধু এই ব্রাউজারেই থাকে, আপনি না চাইলে কোথাও আপলোড হয় না।</p>
+
+  <section class="panel two">
+    <div><label for="me">আপনার নাম</label><input id="me" data-f="me" maxlength="40"></div>
+    <div><label for="partner">প্রিয় মানুষের নাম</label><input id="partner" data-f="partner" maxlength="40"></div>
+    <div><label for="question">প্রশ্ন</label><input id="question" data-f="question" maxlength="120"></div>
+    <div><label for="theme">থিম</label><select id="theme" data-f="theme"><option value="rose">গোলাপি</option><option value="midnight">মধ্যরাত</option><option value="sunset">গোধূলি</option><option value="garden">বাগান</option></select></div>
+    <div><label for="mode">ছবি দেখানোর ধরন</label><select id="mode" data-f="mode"><option value="card">রোমান্টিক ফটো কার্ড</option><option value="circle">গোল প্রোফাইল ছবি</option><option value="background">পুরো স্ক্রিন ব্যাকগ্রাউন্ড</option><option value="gallery">যুগল স্মৃতির গ্যালারি</option></select></div>
+    <div><label for="overlay">ব্যাকগ্রাউন্ডের অন্ধকার ভাব</label><input id="overlay" data-f="overlay" type="range" min="0.25" max="0.85" step="0.05"></div>
+    <div style="grid-column:1/-1"><label for="message">ভালোবাসার বার্তা</label><textarea id="message" data-f="message" rows="4" maxlength="1500"></textarea></div>
+  </section>
+
+  <section class="two">
+    <div class="panel"><h2>আপনার ছবি</h2><div id="slot-me"></div></div>
+    <div class="panel"><h2>প্রিয় মানুষের ছবি</h2><div id="slot-partner"></div></div>
+  </section>
+
+  <section class="panel">
+    <h2>যুগল ছবি (সর্বোচ্চ ২০টি)</h2>
+    <div id="slot-couple"></div>
+    <div id="coupleList" class="grid"></div>
+  </section>
+
+  <div class="row">
+    <button class="primary" id="previewBtn">▶ প্রিভিউ দেখুন</button>
+    <button id="wipeBtn">🗑 সব ছবি ও খসড়া মুছুন</button>
+  </div>
+
+  <section class="panel">
+    <h2>প্রিয় মানুষকে পাঠান</h2>
+    <label><input type="checkbox" id="consent"> ছবির মানুষদের সম্মতি আছে, এবং যে ফাইল বা লিংক পাবে সে ছবিগুলো দেখতে পারবে, তা আমি বুঝি।</label>
+    <div class="row">
+      <button id="exportBtn">⬇ প্রস্তাব ফাইল ডাউনলোড</button>
+      <button id="shareBtn">🔗 শেয়ার লিংক তৈরি</button>
+      <button id="unshareBtn" hidden>❌ শেয়ার করা কপি মুছুন</button>
+    </div>
+    <input id="link" readonly hidden aria-label="শেয়ার লিংক" style="margin-top:10px">
+  </section>
+</main>
+
+<div id="bg" hidden></div>
+<div id="intro" class="screen" hidden role="button" tabindex="0">
+  <div id="introPhoto" class="ph"></div>
+  <h1 class="late" id="introName"></h1>
+  <p class="late">খুলতে ছুঁয়ে দিন ✨</p>
+</div>
+
+<div id="show" hidden>
+  <div class="screen">
+    <div id="hero"></div>
+    <h1 id="q" style="margin-top:22px"></h1>
+    <p class="msg" id="msg"></p>
+    <div class="row" id="answers"><button class="primary" id="yes">হ্যাঁ 💍</button><button id="later">একটু ভাবি</button></div>
+    <p class="msg" id="reply" aria-live="polite"></p>
+    <div class="row" id="pair" style="align-items:center"></div>
+    <p id="from" class="script"></p>
+  </div>
+  <div class="wrap" id="memories" style="position:relative;z-index:1">
+    <h2 style="text-align:center">আমাদের স্মৃতি</h2>
+    <div class="grid" id="gallery"></div>
+    <div class="row"><button id="slideBtn">▶ স্লাইডশো</button></div>
+  </div>
+  <div class="row" style="position:relative;z-index:1;padding-bottom:30px"><button id="backBtn">← সম্পাদনায় ফিরুন</button></div>
+</div>
+
+<div id="party" hidden role="dialog" aria-label="অভিনন্দন">
+  <div class="screen">
+    <h1>Congratulations! 🎉</h1>
+    <svg id="bouquet" viewBox="0 0 300 330" role="img" aria-label="গোলাপের তোড়া"></svg>
+    <h2 id="love" aria-label="I Love You"></h2>
+    <p class="msg">আজ থেকে আমাদের নতুন গল্প শুরু হলো 💞</p>
+    <button id="partyClose">← ফিরে যান</button>
+  </div>
+</div>
+
+<div id="cropper" class="modal" hidden role="dialog" aria-label="ছবি ক্রপ">
+  <p>ছবি টেনে অবস্থান ঠিক করুন</p>
+  <div id="cropFrame" class="ph"></div>
+  <div style="width:min(86vw,320px)"><label for="zoom">জুম</label><input type="range" id="zoom" min="1" max="3" step="0.01"></div>
+  <div class="row"><button id="rotate">⟳ ঘোরান</button><button id="roundBtn">গোল/কার্ড প্রিভিউ</button><button id="cropCancel">বাতিল</button><button class="primary" id="cropOk">ঠিক আছে</button></div>
+</div>
+
+<div id="slides" class="modal" hidden role="dialog" aria-label="স্লাইডশো">
+  <div id="slideImg" class="ph"></div>
+  <p class="msg" id="slideCap"></p>
+  <div class="row"><button id="prev" aria-label="আগের">‹</button><button id="play">⏸</button><button id="next" aria-label="পরের">›</button><button id="closeSlides">বন্ধ</button></div>
+</div>
+
+<div id="toast" hidden role="status"></div>
+
+<script type="application/json" id="embedded"></script>
+<script>
+'use strict';
+/* ===== শেয়ার লিংকের জন্য Supabase-এর তথ্য এখানে বসান (ফাইল ডাউনলোডের জন্য লাগে না) ===== */
+const CONFIG = { url: '', anonKey: '', bucket: 'proposals' };
+
+const SOURCE = document.documentElement.outerHTML;   // export করার জন্য আসল পেজ
+const $ = id => document.getElementById(id);
+const MAX_BYTES = 15 * 1024 * 1024, MAX_SIDE = 2000, MAX_COUPLE = 20;
+const defaults = () => ({
+  me:'', partner:'', question:'তুমি কি সারাজীবন আমার পাশে থাকবে?',
+  message:'তোমার সাথে কাটানো প্রতিটা মুহূর্ত আমার কাছে সবচেয়ে দামি।',
+  theme:'rose', mode:'card', overlay:'0.55',
+  photos:{me:null, partner:null, couple:[]}, shared:null
+});
+let state = defaults(), viewer = false;
+
+function toast(t){ const el=$('toast'); el.textContent=t; el.hidden=false; clearTimeout(toast.t); toast.t=setTimeout(()=>el.hidden=true,4500); }
+
+/* ---------- IndexedDB খসড়া ---------- */
+const db = () => new Promise((ok,no)=>{ const r=indexedDB.open('proposal-draft',1); r.onupgradeneeded=()=>r.result.createObjectStore('s'); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
+async function idb(mode, fn){ const d=await db(); return new Promise((ok,no)=>{ const tx=d.transaction('s',mode), r=fn(tx.objectStore('s')); tx.oncomplete=()=>{d.close();ok(r.result)}; tx.onerror=tx.onabort=()=>{d.close();no(tx.error)}; }); }
+const clean = p => p && {id:p.id, blob:p.blob, x:p.x, y:p.y, z:p.z, caption:p.caption};
+let saveTimer;
+function save(){
+  if(viewer) return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    const P=state.photos;
+    const data={...state, photos:{me:clean(P.me), partner:clean(P.partner), couple:P.couple.map(clean)}};
+    try{ await idb('readwrite', s=>s.put(data,'draft')); }
+    catch{ toast('খসড়া সেভ করা যাচ্ছে না। ট্যাব বন্ধ করলে ছবি হারিয়ে যেতে পারে।'); }
+  },300);
+}
+
+/* ---------- ছবি যাচাই ও প্রক্রিয়া ---------- */
+async function isImage(file){
+  const b=new Uint8Array(await file.slice(0,12).arrayBuffer()), s=String.fromCharCode(...b);
+  return (b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF) || s.startsWith('\x89PNG') || (s.startsWith('RIFF')&&s.slice(8,12)==='WEBP');
+}
+async function encode(file, turn=0){
+  const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+  const k=Math.min(1, MAX_SIDE/Math.max(bmp.width,bmp.height));
+  const w=Math.round(bmp.width*k), h=Math.round(bmp.height*k);
+  const c=document.createElement('canvas'); c.width=turn?h:w; c.height=turn?w:h;
+  const g=c.getContext('2d'); g.imageSmoothingQuality='high';
+  if(turn){ g.translate(h,0); g.rotate(Math.PI/2); }
+  g.drawImage(bmp,0,0,w,h); bmp.close();
+  const toBlob=t=>new Promise(ok=>c.toBlob(ok,t,.88));
+  let out=await toBlob('image/webp');
+  if(out.type!=='image/webp'){ g.globalCompositeOperation='destination-over'; g.fillStyle='#fff'; g.fillRect(0,0,w,h); out=await toBlob('image/jpeg'); }
+  return out;   // নতুন করে এনকোড হওয়ায় লোকেশনসহ EXIF তথ্য বাদ যায়
+}
+async function makeItem(file){
+  if(!/\.(jpe?g|png|webp)$/i.test(file.name) || !(await isImage(file))){ toast(file.name+': শুধু JPG, PNG বা WEBP দিন।'); return null; }
+  if(file.size>MAX_BYTES){ toast(file.name+': ১৫ MB-এর ছোট ছবি দিন।'); return null; }
+  try{ const blob=await encode(file); return {id:crypto.randomUUID(), blob, url:URL.createObjectURL(blob), x:.5, y:.5, z:1, caption:''}; }
+  catch{ toast(file.name+': ছবিটি খোলা গেল না।'); return null; }
+}
+const drop_ = p => p && p.blob && URL.revokeObjectURL(p.url);
+
+/* ---------- রেন্ডার সহায়ক ---------- */
+function place(img,p){ img.style.objectPosition=img.style.transformOrigin=`${p.x*100}% ${p.y*100}%`; img.style.transform=`scale(${p.z})`; }
+function photo(p, cls=''){
+  const d=document.createElement('div'); d.className='ph '+cls;
+  const i=new Image(); i.src=p.url; i.alt=p.caption||'ছবি'; i.decoding='async'; place(i,p); d.append(i); return d;
+}
+function el(tag, props={}, ...kids){ const e=Object.assign(document.createElement(tag),props); e.append(...kids); return e; }
+
+/* ---------- আপলোড জোন ---------- */
+function dropzone(multiple, onFiles){
+  const input=el('input',{type:'file',accept:'.jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp',multiple,hidden:true});
+  const zone=el('div',{className:'drop',tabIndex:0,role:'button'},'📷 ছবি টেনে এনে ছাড়ুন, অথবা ক্লিক করুন');
+  zone.onclick=()=>input.click();
+  zone.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click();} };
+  input.onchange=()=>{ onFiles([...input.files]); input.value=''; };
+  zone.ondragover=e=>{ e.preventDefault(); zone.classList.add('over'); };
+  zone.ondragleave=()=>zone.classList.remove('over');
+  zone.ondrop=e=>{ e.preventDefault(); zone.classList.remove('over'); onFiles([...e.dataTransfer.files]); };
+  return el('div',{},zone,input);
+}
+function renderSlot(key){
+  const host=$('slot-'+key), p=state.photos[key];
+  const set=async files=>{ if(!files[0])return; const item=await makeItem(files[0]); if(!item)return; drop_(state.photos[key]); state.photos[key]=item; renderSlot(key); save(); openCrop(item,()=>renderSlot(key)); };
+  const zone=dropzone(false,set);
+  if(!p){ host.replaceChildren(zone); return; }
+  zone.firstChild.style.display='none';
+  host.replaceChildren(photo(p,'thumb'), zone, el('div',{className:'row'},
+    el('button',{textContent:'ক্রপ',onclick:()=>openCrop(p,()=>renderSlot(key))}),
+    el('button',{textContent:'বদলান',onclick:()=>zone.lastChild.click()}),
+    el('button',{textContent:'সরান',onclick:()=>{drop_(p);state.photos[key]=null;renderSlot(key);save();}})));
+}
+async function addCouple(files){
+  const list=state.photos.couple;
+  for(const f of files){
+    if(list.length>=MAX_COUPLE){ toast('সর্বোচ্চ ২০টি যুগল ছবি রাখা যায়।'); break; }
+    const item=await makeItem(f);
+    if(item){ list.push(item); renderCouple(); save(); }
+  }
+}
+function renderCouple(){
+  const list=state.photos.couple;
+  $('coupleList').replaceChildren(...list.map((p,i)=>{
+    const cap=el('input',{value:p.caption,placeholder:'এই স্মৃতি নিয়ে কিছু লিখুন',maxLength:140,oninput:e=>{p.caption=e.target.value;save();}});
+    const zone=dropzone(false, async f=>{ if(!f[0])return; const n=await makeItem(f[0]); if(!n)return; n.caption=p.caption; drop_(p); list[i]=n; renderCouple(); save(); openCrop(n,renderCouple); });
+    zone.hidden=true;
+    const move=()=>{ if(i){ [list[i-1],list[i]]=[list[i],list[i-1]]; renderCouple(); save(); } };
+    return el('div',{className:'card'}, photo(p,'thumb'), cap, zone, el('div',{className:'row'},
+      el('button',{textContent:'←',title:'আগে নিন',onclick:move}),
+      el('button',{textContent:'ক্রপ',onclick:()=>openCrop(p,renderCouple)}),
+      el('button',{textContent:'বদলান',onclick:()=>zone.lastChild.click()}),
+      el('button',{textContent:'✕',title:'সরান',onclick:()=>{drop_(p);list.splice(i,1);renderCouple();save();}})));
+  }));
+}
+
+/* ---------- ক্রপার ---------- */
+let crop=null;
+function openCrop(item, done){
+  crop={item, done, draft:{...item}};
+  $('cropFrame').classList.remove('round'); $('zoom').value=item.z;
+  drawCrop(); $('cropper').hidden=false;
+}
+function drawCrop(){ const d=crop.draft, i=new Image(); i.src=d.url; i.alt=''; place(i,d); $('cropFrame').replaceChildren(i); }
+$('zoom').oninput=e=>{ crop.draft.z=+e.target.value; place($('cropFrame').firstChild,crop.draft); };
+let last=null;
+$('cropFrame').onpointerdown=e=>{ last=[e.clientX,e.clientY]; e.currentTarget.setPointerCapture(e.pointerId); };
+$('cropFrame').onpointerup=$('cropFrame').onpointercancel=()=>last=null;
+$('cropFrame').onpointermove=e=>{
+  if(!last)return;
+  const f=e.currentTarget, i=f.firstChild, d=crop.draft;
+  const s=Math.max(f.clientWidth/i.naturalWidth, f.clientHeight/i.naturalHeight)*d.z;
+  const ox=i.naturalWidth*s-f.clientWidth, oy=i.naturalHeight*s-f.clientHeight;
+  const clamp=v=>Math.min(1,Math.max(0,v));
+  if(ox>1) d.x=clamp(d.x-(e.clientX-last[0])/ox);
+  if(oy>1) d.y=clamp(d.y-(e.clientY-last[1])/oy);
+  last=[e.clientX,e.clientY]; place(i,d);
+};
+$('roundBtn').onclick=()=>$('cropFrame').classList.toggle('round');
+$('rotate').onclick=async()=>{
+  const d=crop.draft, blob=await encode(d.blob,1);
+  if(d.url!==crop.item.url) URL.revokeObjectURL(d.url);
+  Object.assign(d,{blob,url:URL.createObjectURL(blob),x:.5,y:.5}); drawCrop();
+};
+$('cropOk').onclick=()=>{ const {item,draft,done}=crop; if(draft.url!==item.url) URL.revokeObjectURL(item.url); Object.assign(item,draft); $('cropper').hidden=true; done(); save(); };
+$('cropCancel').onclick=()=>{ if(crop.draft.url!==crop.item.url) URL.revokeObjectURL(crop.draft.url); $('cropper').hidden=true; };
+
+/* ---------- প্রস্তাব দেখানো ---------- */
+const mainPhoto = () => state.photos.partner || state.photos.couple[0] || state.photos.me;
+function present(){
+  const P=state.photos, main=mainPhoto();
+  document.body.dataset.theme=state.theme;
+  $('editor').hidden=true; $('show').hidden=true; $('bg').hidden=true; $('intro').hidden=false;
+  $('introPhoto').hidden=!main; $('introPhoto').replaceChildren(...(main?[photo(main)]:[]));
+  if(main) $('introPhoto').firstChild.style.cssText='width:100%;height:100%';
+  $('introName').textContent=state.partner ? state.partner+', তোমার জন্য…' : 'তোমার জন্য…';
+  scrollTo(0,0);
+}
+function openShow(){
+  const P=state.photos, main=mainPhoto(), mode=state.mode;
+  $('intro').hidden=true; $('show').hidden=false;
+  $('bg').hidden=!(mode==='background'&&main);
+  $('bg').replaceChildren(...($('bg').hidden?[]:[photo(main)]));
+  document.documentElement.style.setProperty('--overlay',state.overlay);
+  let hero=[];
+  if(main&&mode==='circle') hero=[photo(main,'circle')];
+  if(main&&mode==='card') hero=[el('div',{className:'polaroid'},photo(main),el('p',{className:'script',textContent:state.partner||'❤'}))];
+  if(mode==='gallery') hero=[el('div',{className:'grid'},...(P.couple.length?P.couple.slice(0,4):[main].filter(Boolean)).map(p=>el('div',{className:'card'},photo(p,'thumb'))))];
+  $('hero').style.width=mode==='gallery'?'min(100%,700px)':'auto';
+  $('hero').replaceChildren(...hero);
+  $('q').textContent=state.question; $('msg').textContent=state.message; $('reply').textContent='';
+  $('from').textContent=state.me?'— '+state.me:'';
+  $('pair').replaceChildren(...(P.me&&P.partner?[photo(P.me,'duo'),el('span',{textContent:'❤️'}),photo(P.partner,'duo')]:[]));
+  $('memories').hidden=!P.couple.length;
+  $('gallery').replaceChildren(...P.couple.map((p,i)=>{
+    const c=el('button',{className:'card',onclick:()=>openSlides(i)},photo(p,'thumb'),el('p',{textContent:p.caption}));
+    c.style.borderRadius='18px'; c.style.animationDelay=(i%8)*.12+'s'; return c;
+  }));
+  resetLater(); $('party').hidden=true; $('answers').hidden=false; $('backBtn').hidden=viewer; hearts(10);
+}
+$('intro').onclick=openShow;
+$('intro').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openShow();} };
+function hearts(n){ for(let i=0;i<n;i++){ const h=el('span',{className:'heart',textContent:'❤'}); h.style.cssText=`left:${Math.random()*95}vw;font-size:${14+Math.random()*24}px;animation-duration:${4+Math.random()*4}s`; document.body.append(h); setTimeout(()=>h.remove(),8500); } }
+/* ---------- অভিনন্দন পাতা ---------- */
+function bouquet(){
+  const roses=[[150,62],[100,78],[200,78],[66,122],[125,120],[178,118],[234,122],[98,164],[155,166],[206,162]];
+  const stems=roses.map(([x,y])=>`<path d="M${x} ${y}Q${(x+150)/2} 210 ${150+(150-x)*.18} 318" stroke="#2f7d4a" stroke-width="5" fill="none"/>`).join('');
+  const leaves=[[45,100,-50],[255,100,50],[55,175,-80],[245,175,80],[150,30,0]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="15" ry="32" fill="#3f9a5c" transform="rotate(${a} ${x} ${y})"/>`).join('');
+  const blooms=roses.map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="bloom" style="animation-delay:${.3+i*.18}s">
+    <circle r="31" fill="#b3123f"/><path d="M-28-8Q-22 30 6 28Q-12 14-28-8ZM28-6Q26 28-4 30Q20 12 28-6Z" fill="#d81e55"/>
+    <circle r="20" fill="#d81e55"/><path d="M-16 4C-16-20 18-20 16 2C14 18-8 18-9 3C-9-9 9-9 8 2C7 9-2 9-2 2" fill="none" stroke="#ff8fb0" stroke-width="3.5" stroke-linecap="round"/></g></g>`).join('');
+  return leaves+stems+blooms+'<path d="M70 188L150 325L230 188Q190 225 150 205Q110 225 70 188Z" fill="#f6d9c3"/><path d="M150 262C120 232 100 272 150 268C200 272 180 232 150 262ZM150 266L128 300M150 266L172 300" fill="#ff6b9d" stroke="#ff6b9d" stroke-width="5"/>';
+}
+function party(){
+  $('bouquet').innerHTML=bouquet();
+  $('love').replaceChildren(...[...'I Love You ❤'].map((c,i)=>{ const e=el('span',{textContent:c,ariaHidden:'true'}); e.style.animationDelay=`${2+i*.12}s, ${4+i*.08}s`; return e; }));
+  $('party').hidden=false; $('party').scrollTop=0; hearts(45);
+}
+$('partyClose').onclick=()=>$('party').hidden=true;
+$('yes').onclick=()=>{ $('reply').textContent='আজ থেকে আমাদের নতুন গল্প শুরু হলো 💞 খবরটা নিজের মুখেই জানিয়ে দাও!'; $('answers').hidden=true; party(); };
+/* "একটু ভাবি" বোতাম কার্সর বা আঙুল কাছে এলেই সরে যায় */
+const later=$('later'); let dx=0, dy=0;
+later.style.cssText='position:relative;z-index:2;transition:transform .18s ease-out;touch-action:none';
+function dodge(px,py){
+  const r=later.getBoundingClientRect(), t=new DOMMatrix(getComputedStyle(later).transform);
+  const left=r.left-t.m41, top=r.top-t.m42, w=r.width, h=r.height;   // না সরালে বোতামটি যেখানে থাকত
+  const yes=$('yes').getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=innerHeight;
+  let x, y;
+  for(let i=0;i<60;i++){
+    x=12+Math.random()*(vw-w-24); y=12+Math.random()*(vh-h-24);
+    const overYes=x<yes.right+12 && x+w>yes.left-12 && y<yes.bottom+12 && y+h>yes.top-12;
+    if(!overYes && Math.hypot(x+w/2-px,y+h/2-py)>160) break;
+  }
+  dx=x-left; dy=y-top; later.style.transform=`translate(${dx}px,${dy}px)`;
+}
+addEventListener('pointermove',e=>{
+  if($('show').hidden||$('answers').hidden)return;
+  const r=later.getBoundingClientRect();
+  const gap=Math.hypot(Math.max(r.left-e.clientX,0,e.clientX-r.right), Math.max(r.top-e.clientY,0,e.clientY-r.bottom));
+  if(gap<50) dodge(e.clientX,e.clientY);
+});
+later.onpointerdown=later.onclick=e=>{ e.preventDefault(); dodge(e.clientX,e.clientY); };
+function resetLater(){ dx=dy=0; later.style.transform=''; }
+$('previewBtn').onclick=present;
+$('backBtn').onclick=()=>{ $('show').hidden=true; $('bg').hidden=true; $('editor').hidden=false; scrollTo(0,0); };
+
+/* ---------- স্লাইডশো ---------- */
+let at=0, timer=null;
+function slide(i){
+  const list=state.photos.couple; at=(i+list.length)%list.length;
+  const s=$('slideImg'), p=list[at], img=new Image();
+  img.src=p.url; img.alt=p.caption||'ছবি'; img.style.objectFit='contain';   // পুরো ছবি দেখা যাবে
+  s.replaceChildren(img); s.classList.remove('fade'); void s.offsetWidth; s.classList.add('fade');
+  $('slideCap').textContent=p.caption;
+}
+function play(on){ clearInterval(timer); timer=on?setInterval(()=>slide(at+1),3800):null; $('play').textContent=on?'⏸':'▶'; }
+function openSlides(i){ if(!state.photos.couple.length)return; $('slides').hidden=false; slide(i); play(true); }
+function closeSlides(){ play(false); $('slides').hidden=true; }
+$('slideBtn').onclick=()=>openSlides(0);
+$('prev').onclick=()=>{slide(at-1);play(!!timer)}; $('next').onclick=()=>{slide(at+1);play(!!timer)};
+$('play').onclick=()=>play(!timer); $('closeSlides').onclick=closeSlides;
+addEventListener('keydown',e=>{ if($('slides').hidden)return; if(e.key==='Escape')closeSlides(); if(e.key==='ArrowLeft')$('prev').click(); if(e.key==='ArrowRight')$('next').click(); });
+let sx=0; $('slides').ontouchstart=e=>sx=e.touches[0].clientX;
+$('slides').ontouchend=e=>{ const d=e.changedTouches[0].clientX-sx; if(Math.abs(d)>50)$(d>0?'prev':'next').click(); };
+
+/* ---------- প্যাক করা (export ও share) ---------- */
+const dataURL = b => new Promise((ok,no)=>{ const r=new FileReader(); r.onload=()=>ok(r.result); r.onerror=no; r.readAsDataURL(b); });
+async function pack(){
+  const one=async p=>p&&{url:await dataURL(p.blob),x:p.x,y:p.y,z:p.z,caption:p.caption};
+  const {shared,photos:P,...text}=state;
+  return {...text, photos:{me:await one(P.me), partner:await one(P.partner), couple:await Promise.all(P.couple.map(one))}};
+}
+function unpack(d){
+  const num=(v,a,b,f)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):f;
+  const one=p=>p&&/^data:image\/(webp|jpeg|png);base64,/.test(p.url)?{url:p.url,x:num(p.x,0,1,.5),y:num(p.y,0,1,.5),z:num(p.z,1,3,1),caption:String(p.caption||'')}:null;
+  const s=defaults();
+  for(const k of ['me','partner','question','message','theme','mode','overlay']) if(typeof d[k]==='string') s[k]=d[k];
+  s.photos={me:one(d.photos.me), partner:one(d.photos.partner), couple:d.photos.couple.slice(0,MAX_COUPLE).map(one).filter(Boolean)};
+  return s;
+}
+function ready(){
+  if(!$('consent').checked){ toast('আগে সম্মতির ঘরে টিক দিন।'); return false; }
+  if(!mainPhoto()){ toast('অন্তত একটি ছবি দিন।'); return false; }
+  return true;
+}
+$('exportBtn').onclick=async()=>{
+  if(!ready())return;
+  const doc=new DOMParser().parseFromString(SOURCE,'text/html');
+  doc.getElementById('embedded').textContent=JSON.stringify(await pack()).replace(/</g,'\\u003c');
+  const url=URL.createObjectURL(new Blob(['<!doctype html>\n'+doc.documentElement.outerHTML],{type:'text/html'}));
+  el('a',{href:url,download:'for-you.html'}).click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+
+/* ---------- শেয়ার লিংক: ব্রাউজারেই এনক্রিপ্ট, তারপর আপলোড ---------- */
+const b64 = u => btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64 = s => Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+let client;
+async function cloud(){
+  if(!client){
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    client=createClient(CONFIG.url,CONFIG.anonKey);
+  }
+  let {data:{session}}=await client.auth.getSession();
+  if(!session){ const r=await client.auth.signInAnonymously(); if(r.error)throw r.error; session=r.data.session; }
+  return {store:client.storage.from(CONFIG.bucket), uid:session.user.id};
+}
+function showShared(){ const s=state.shared; $('link').hidden=$('unshareBtn').hidden=!s; $('link').value=s?s.link:''; }
+$('shareBtn').onclick=async()=>{
+  if(!ready())return;
+  if(!CONFIG.url||!CONFIG.anonKey) return toast('শেয়ার লিংকের জন্য ব্যাকএন্ড সেটআপ লাগবে। আপাতত ফাইল ডাউনলোড করে পাঠান।');
+  if(!location.protocol.startsWith('http')) return toast('লিংক বানাতে পেজটি আগে ওয়েবে হোস্ট করুন।');
+  $('shareBtn').disabled=true; toast('এনক্রিপ্ট ও আপলোড হচ্ছে…');
+  try{
+    const {store,uid}=await cloud();
+    const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const enc=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(await pack())));
+    const path=state.shared?.path || `${uid}/${crypto.randomUUID()}.bin`;
+    const {error}=await store.upload(path,new Blob([iv,enc]),{contentType:'application/octet-stream',upsert:true,cacheControl:'0'});
+    if(error)throw error;
+    const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));
+    state.shared={path, link:`${location.origin}${location.pathname}#p=${path}&k=${b64(raw)}`};
+    showShared(); save(); toast('লিংক তৈরি হয়েছে। শুধু প্রিয় মানুষকেই দিন।');
+  }catch(e){ toast('আপলোড হয়নি: '+e.message); }
+  $('shareBtn').disabled=false;
+};
+async function unshare(){
+  const {store}=await cloud();
+  const {data,error}=await store.remove([state.shared.path]);
+  if(error)throw error;
+  if(!data.length)throw new Error('ফাইলটি মোছা যায়নি');
+  state.shared=null; showShared(); save();
+}
+$('unshareBtn').onclick=async()=>{ try{ await unshare(); toast('শেয়ার করা কপি মুছে ফেলা হয়েছে।'); }catch(e){ toast('মোছা যায়নি: '+e.message); } };
+$('wipeBtn').onclick=async()=>{
+  if(!confirm('সব ছবি, লেখা ও শেয়ার করা কপি মুছে ফেলবেন?'))return;
+  try{ if(state.shared) await unshare(); }catch(e){ return toast('অনলাইন কপি মোছা যায়নি, তাই কিছুই মুছিনি: '+e.message); }
+  const P=state.photos; [P.me,P.partner,...P.couple].forEach(drop_);
+  clearTimeout(saveTimer); state=defaults(); fill();
+  try{ await idb('readwrite',s=>s.delete('draft')); toast('সব মুছে ফেলা হয়েছে।'); }catch{ toast('ব্রাউজারের খসড়া মোছা যায়নি।'); }
+};
+
+/* ---------- শুরু ---------- */
+function fill(){
+  document.querySelectorAll('[data-f]').forEach(i=>i.value=state[i.dataset.f]);
+  document.body.dataset.theme=state.theme;
+  $('slot-couple').replaceChildren(dropzone(true,addCouple));
+  renderSlot('me'); renderSlot('partner'); renderCouple(); showShared();
+}
+document.querySelectorAll('[data-f]').forEach(i=>i.oninput=()=>{ state[i.dataset.f]=i.value; document.body.dataset.theme=state.theme; save(); });
+addEventListener('dragover',e=>e.preventDefault()); addEventListener('drop',e=>e.preventDefault());
+
+(async function start(){
+  const embedded=$('embedded').textContent.trim();
+  const h=new URLSearchParams(location.hash.slice(1));
+  try{
+    if(embedded){ viewer=true; state=unpack(JSON.parse(embedded)); return present(); }
+    if(h.get('p')){
+      viewer=true;
+      const res=await fetch(`${CONFIG.url}/storage/v1/object/public/${CONFIG.bucket}/${h.get('p').split('/').map(encodeURIComponent).join('/')}`,{cache:'no-store'});
+      if(!res.ok)throw new Error();
+      const buf=new Uint8Array(await res.arrayBuffer());
+      const key=await crypto.subtle.importKey('raw',unb64(h.get('k')),'AES-GCM',false,['decrypt']);
+      const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
+      state=unpack(JSON.parse(new TextDecoder().decode(plain))); return present();
+    }
+  }catch{ return toast('প্রস্তাবটি খোলা গেল না। লিংকটি ভুল অথবা মুছে ফেলা হয়েছে।'); }
+  $('editor').hidden=false;
+  try{
+    const d=await idb('readonly',s=>s.get('draft'));
+    if(d){ state={...defaults(),...d}; const P=state.photos; [P.me,P.partner,...P.couple].forEach(p=>p&&(p.url=URL.createObjectURL(p.blob))); }
+  }catch{ toast('এই ব্রাউজারে খসড়া সেভ হবে না।'); }
+  fill();
+})();
+addEventListener('hashchange',()=>location.reload());
+</script>
+</body>
+</html>
