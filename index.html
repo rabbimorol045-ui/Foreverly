@@ -174,7 +174,7 @@ label{display:block;margin:.7rem 0 .25rem}
 <script>
 'use strict';
 /* ===== শেয়ার লিংকের জন্য Supabase-এর তথ্য এখানে বসান (ফাইল ডাউনলোডের জন্য লাগে না) ===== */
-const CONFIG = { url: '', anonKey: '', bucket: 'proposals' };
+const CONFIG = { url: 'https://gshajkrawzuxoaaobvst.supabase.co', anonKey: 'sb_publishable_Nw8TW_H4-hPsk5y49OdjYA_DdNWofGc', bucket: 'proposals' };
 
 const SOURCE = document.documentElement.outerHTML;   // export করার জন্য আসল পেজ
 const $ = id => document.getElementById(id);
@@ -470,8 +470,13 @@ $('shareBtn').onclick=async()=>{
     const path=state.shared?.path || `${uid}/${crypto.randomUUID()}.bin`;
     const {error}=await store.upload(path,new Blob([iv,enc]),{contentType:'application/octet-stream',upsert:true,cacheControl:'0'});
     if(error)throw error;
+    // Private bucket: create a time-limited signed URL for the recipient.
+    // The signed URL is a bearer link and expires after 7 days.
+    const {data:signedData,error:signedError}=await store.createSignedUrl(path,7*24*60*60);
+    if(signedError)throw signedError;
     const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key));
-    state.shared={path, link:`${location.origin}${location.pathname}#p=${path}&k=${b64(raw)}`};
+    const signedBytes=new TextEncoder().encode(signedData.signedUrl);
+    state.shared={path, link:`${location.origin}${location.pathname}#p=${encodeURIComponent(path)}&k=${b64(raw)}&s=${b64(signedBytes)}`};
     showShared(); save(); toast('লিংক তৈরি হয়েছে। শুধু প্রিয় মানুষকেই দিন।');
   }catch(e){ toast('আপলোড হয়নি: '+e.message); }
   $('shareBtn').disabled=false;
@@ -509,7 +514,11 @@ addEventListener('dragover',e=>e.preventDefault()); addEventListener('drop',e=>e
     if(embedded){ viewer=true; state=unpack(JSON.parse(embedded)); return present(); }
     if(h.get('p')){
       viewer=true;
-      const res=await fetch(`${CONFIG.url}/storage/v1/object/public/${CONFIG.bucket}/${h.get('p').split('/').map(encodeURIComponent).join('/')}`,{cache:'no-store'});
+      const signed=h.get('s');
+      if(!signed)throw new Error('শেয়ার লিংকের মেয়াদ বা তথ্য নেই');
+      const signedPath=new TextDecoder().decode(unb64(signed));
+      const signedUrl=new URL(signedPath,CONFIG.url).href;
+      const res=await fetch(signedUrl,{cache:'no-store'});
       if(!res.ok)throw new Error();
       const buf=new Uint8Array(await res.arrayBuffer());
       const key=await crypto.subtle.importKey('raw',unb64(h.get('k')),'AES-GCM',false,['decrypt']);
